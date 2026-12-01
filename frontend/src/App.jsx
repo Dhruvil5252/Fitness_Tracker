@@ -1,7 +1,7 @@
 import { RouterProvider } from "react-router";
 import { router } from "./app.routes";
 import { AuthProvider } from "./features/auth/auth.context";
-import { WorkoutProvider } from "./features/workout/workout.context";
+import { WorkoutProvider } from "./features/workout/workout.context"
 
 const App = () => {
   return (

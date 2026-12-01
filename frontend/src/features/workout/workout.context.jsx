@@ -1,34 +1,47 @@
-import { useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 import { getWorkoutPlans } from "./services/workout.api";
-import { WorkoutContext } from "./workoutContext";
+import { useAuth } from "../auth/hooks/useAuth";
 
-export const WorkoutProvider = ({ children }) => {
+export const WorkoutContext = createContext();
 
-    const [workoutPlans, setWorkoutPlans] = useState([]);
-    const [workoutPlan, setWorkoutPlan] = useState(null);
-    const [loading, setLoading] = useState(true);
+export const WorkoutProvider =
+    ({ children }) => {
+        const { user, loading: authLoading } = useAuth();
+        const [plans, setPlans] = useState([]);
+        const [activePlan, setActivePlan] = useState(null);
+        const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const getAndSetWorkoutPlans = async () => {
-            try {
-                const data = await getWorkoutPlans();
-                setWorkoutPlans(data.plans || []);
-                setWorkoutPlan(data.plans?.[0] || null);
-            } catch (err) {
-                console.log(err);
-            } finally {
+        useEffect(() => {
+            // 1. Wait until AuthProvider finishes checking the cookie (/api/auth/get-me)
+            if(authLoading) return;
+
+            // 2. If nobody is logged in, reset workout state and stop loading
+            if(!user){
+                setPlans([]);
+                setActivePlan(null);
                 setLoading(false);
+                return;
             }
-        }
 
-        getAndSetWorkoutPlans();
-    }, []);
+            // 3. User is logged in -> fetch their workout plans
+            const fetchPlans = async () => {
+                setLoading(true);
+                try {
+                    const data = await getWorkoutPlans();
+                    setPlans(data.plans || []);
 
-    return (
-        <WorkoutContext.Provider
-            value={{ workoutPlans, setWorkoutPlans, workoutPlan, setWorkoutPlan, loading, setLoading }}
-        >
-            {children}
-        </WorkoutContext.Provider>
-    );
-};
+                    setActivePlan(data.plans?.[0] || null);
+                } catch (err) {
+                    console.log(err);
+                } finally {
+                    setLoading(false);
+                }
+            }
+
+            fetchPlans();
+        }, [user, authLoading])
+
+        return (
+            <WorkoutContext.Provider value={{ plans, setPlans, activePlan, setActivePlan, loading, setLoading }}>{children}</WorkoutContext.Provider>
+        )
+    }
