@@ -102,7 +102,11 @@ const Profile = () => {
                 setGender(e.target.value);
               }}
               className="sub-text"
+              required
             >
+              <option className="sub-text" value="" disabled>
+                Select
+              </option>
               <option className="sub-text" value="Male">
                 Male
               </option>

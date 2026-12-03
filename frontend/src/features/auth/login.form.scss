@@ -1,16 +1,18 @@
 .login-card {
   display: flex;
-  width: 760px;
+  width: 780px;
   max-width: 94vw;
   background-color: #0E121B;
   border: 1px solid #1D2330;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(173, 198, 255, 0.04);
 
   .login-sidebar {
     flex: 1;
-    background-color: #0F131D;
+    background: linear-gradient(180deg, #111623 0%, #0D111A 100%);
     padding: 2.75rem 2.25rem;
     display: flex;
     flex-direction: column;
@@ -21,7 +23,26 @@
     .sidebar-top {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.6rem;
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+
+        img {
+          border-radius: 8px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        h2 {
+          font-size: 1.25rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin: 0;
+        }
+      }
 
       .badge-icon {
         width: 46px;
@@ -37,20 +58,21 @@
       .sidebar-intro {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.55rem;
 
         h2 {
           font-size: 1.75rem;
           font-weight: 700;
           color: #FFFFFF;
           margin: 0;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.025em;
+          line-height: 1.2;
         }
 
         p {
-          font-size: 0.95rem;
+          font-size: 0.94rem;
           color: #8E92A2;
-          line-height: 1.45;
+          line-height: 1.5;
           margin: 0;
         }
       }
@@ -60,16 +82,23 @@
         align-items: center;
         gap: 14px;
         background-color: #151924;
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.06);
         border-radius: 12px;
-        padding: 12px 14px;
-        margin-top: 0.5rem;
+        padding: 13px 15px;
+        margin-top: 0.25rem;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+
+        &:hover {
+          border-color: rgba(173, 198, 255, 0.22);
+          background-color: #171D2A;
+        }
 
         .streak-icon {
-          width: 36px;
-          height: 36px;
-          border-radius: 8px;
+          width: 38px;
+          height: 38px;
+          border-radius: 9px;
           background-color: #1C2230;
+          border: 1px solid rgba(173, 198, 255, 0.12);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -170,15 +199,28 @@
           font-size: 0.95rem;
           outline: none;
           box-sizing: border-box;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
           &::placeholder {
             color: #555C6E;
           }
 
+          &:hover:not(:focus) {
+            border-color: #30384D;
+          }
+
           &:focus {
             border-color: #ADC6FF;
-            box-shadow: 0 0 0 2px rgba(173, 198, 255, 0.15);
+            background-color: #191F2D;
+            box-shadow: 0 0 0 3px rgba(173, 198, 255, 0.14);
+          }
+
+          &:-webkit-autofill,
+          &:-webkit-autofill:hover,
+          &:-webkit-autofill:focus {
+            -webkit-text-fill-color: #FFFFFF;
+            -webkit-box-shadow: 0 0 0 1000px #171C28 inset;
+            transition: background-color 5000s ease-in-out 0s;
           }
         }
       }
@@ -188,16 +230,23 @@
         width: 100%;
         background-color: #ADC6FF;
         color: #0F172A;
-        font-size: 1rem;
-        font-weight: 600;
-        padding: 12px;
+        font-size: 0.98rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        padding: 12.5px;
         border: none;
         border-radius: 8px;
         cursor: pointer;
-        transition: background-color 0.2s ease, transform 0.1s ease;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
 
         &:hover {
-          background-color: #BDD2FF;
+          background-color: #C2D6FF;
+          box-shadow: 0 8px 20px -6px rgba(173, 198, 255, 0.35);
+        }
+
+        &:focus-visible {
+          outline: 2px solid #FFFFFF;
+          outline-offset: 2px;
         }
 
         &:active {

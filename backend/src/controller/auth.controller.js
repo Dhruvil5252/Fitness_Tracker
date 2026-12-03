@@ -22,38 +22,55 @@ async function userRegisterController(req, res) {
         })
     }
 
-    const isUserAlreadyExists = await userModel.findOne({
-        email: email
-    })
-
-    if (isUserAlreadyExists) {
-        return res.status(422).json({
-            message: "User already exists with this email.",
-            status: "failed"
+    if (!["Male", "Female", "Other"].includes(gender)) {
+        return res.status(400).json({
+            message: "Please select a valid gender (Male, Female, or Other)."
         })
     }
 
-    const passwordHash = await bcrypt.hash(password, 10)
+    try {
+        const isUserAlreadyExists = await userModel.findOne({
+            email: email
+        })
 
-    const user = await userModel.create({
-        email, password: passwordHash, username, age, weight,
-        height, gender, activityLevel, goal
-    })
+        if (isUserAlreadyExists) {
+            return res.status(422).json({
+                message: "User already exists with this email.",
+                status: "failed"
+            })
+        }
 
-    const token = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET, { expiresIn: "1d" })
+        const passwordHash = await bcrypt.hash(password, 10)
 
-    res.cookie('token', token)
-
-    res.status(201).json({
-        message: "User register successfully",
-        user: {
-            _id: user._id, email,
-            username: user.username,
-            age, weight,
+        const user = await userModel.create({
+            email, password: passwordHash, username, age, weight,
             height, gender, activityLevel, goal
-        },
-        token
-    })
+        })
+
+        const token = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET, { expiresIn: "1d" })
+
+        res.cookie('token', token)
+
+        res.status(201).json({
+            message: "User register successfully",
+            user: {
+                _id: user._id, email,
+                username: user.username,
+                age, weight,
+                height, gender, activityLevel, goal
+            },
+            token
+        })
+    } catch (err) {
+        if (err.name === "ValidationError") {
+            return res.status(400).json({
+                message: err.message
+            })
+        }
+        return res.status(500).json({
+            message: "Internal server error"
+        })
+    }
 }
 
 async function userLoginController(req, res) {
