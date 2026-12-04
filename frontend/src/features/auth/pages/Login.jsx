@@ -9,12 +9,14 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const { loading, handleLogin } = useAuth();
+  const { loading, error, setError, handleLogin } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await handleLogin({ email, password });
-    navigate("/");
+    const user = await handleLogin({ email, password });
+    if (user) {
+      navigate("/");
+    }
   };
 
   if (loading) {
@@ -77,10 +79,17 @@ const Login = () => {
           </div>
 
           <form className="login-form" onSubmit={handleSubmit}>
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
+
             <div className="input-group">
               <label htmlFor="email">Email</label>
               <input
                 onChange={(e) => {
+                  if (error) setError("");
                   setEmail(e.target.value);
                 }}
                 value={email}
@@ -96,6 +105,7 @@ const Login = () => {
               <label htmlFor="password">Password</label>
               <input
                 onChange={(e) => {
+                  if (error) setError("");
                   setPassword(e.target.value);
                 }}
                 value={password}

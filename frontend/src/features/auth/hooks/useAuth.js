@@ -1,18 +1,22 @@
-import { useContext, useEffect } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "../auth.context";
-import { register, login, logout, getMe } from "../services/auth.api";
+import { register, login, logout } from "../services/auth.api";
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
   const { user, setUser, loading, setLoading, registrationData, setRegistrationData } = context;
+  const [error, setError] = useState("");
 
   const handleLogin = async ({ email, password }) => {
     setLoading(true);
+    setError("");
     try {
       const data = await login({ email, password });
       setUser(data.user);
+      return data.user;
     } catch (err) {
-      console.log(err);
+      setError(err.response?.data?.message || "Invalid email or password");
+      return null;
     } finally {
       setLoading(false);
     }
@@ -30,6 +34,7 @@ export const useAuth = () => {
     goal,
   }) => {
     setLoading(true);
+    setError("");
     try {
       const data = await register({
         username,
@@ -43,8 +48,13 @@ export const useAuth = () => {
         goal,
       });
       setUser(data.user);
+      return data.user;
     } catch (err) {
-      console.log(err);
+      setError(
+        err.response?.data?.message ||
+          "Unable to complete registration. Please check your details or try logging in."
+      );
+      return null;
     } finally {
       setLoading(false);
     }
@@ -63,5 +73,5 @@ export const useAuth = () => {
   };
 
 
-  return { user, loading, handleLogin, handleRegister, handleLogout, registrationData, setRegistrationData };
+  return { user, loading, error, setError, handleLogin, handleRegister, handleLogout, registrationData, setRegistrationData };
 };

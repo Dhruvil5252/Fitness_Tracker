@@ -28,15 +28,16 @@ async function userRegisterController(req, res) {
         })
     }
 
+    const registrationFailedMessage = "Unable to complete registration. Please check your details or try logging in."
+
     try {
         const isUserAlreadyExists = await userModel.findOne({
             email: email
         })
 
         if (isUserAlreadyExists) {
-            return res.status(422).json({
-                message: "User already exists with this email.",
-                status: "failed"
+            return res.status(400).json({
+                message: registrationFailedMessage
             })
         }
 
@@ -62,6 +63,11 @@ async function userRegisterController(req, res) {
             token
         })
     } catch (err) {
+        if (err.code === 11000) {
+            return res.status(400).json({
+                message: registrationFailedMessage
+            })
+        }
         if (err.name === "ValidationError") {
             return res.status(400).json({
                 message: err.message

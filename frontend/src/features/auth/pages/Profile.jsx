@@ -1,11 +1,11 @@
 import "../profile.form.scss";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import { useState } from "react";
 
 const Profile = () => {
   const navigate = useNavigate();
-  const { registrationData, loading, handleRegister } = useAuth();
+  const { registrationData, loading, error, handleRegister } = useAuth();
 
   const [age, setAge] = useState("");
   const [weight, setWeight] = useState("");
@@ -16,7 +16,7 @@ const Profile = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await handleRegister({
+    const user = await handleRegister({
       ...registrationData,
       age: Number(age),
       weight: Number(weight),
@@ -25,7 +25,9 @@ const Profile = () => {
       activityLevel,
       goal,
     });
-    navigate("/");
+    if (user) {
+      navigate("/");
+    }
   };
 
   if (loading) {
@@ -177,6 +179,12 @@ const Profile = () => {
             </button>
           </div>
         </div>
+
+        {error && (
+          <p className="profile-error" role="alert">
+            {error} <Link to="/login">Go to Log in</Link>
+          </p>
+        )}
 
         <button type="submit" className="button primary-button" style={{ fontSize: "1rem" }}>
           Save Profile
