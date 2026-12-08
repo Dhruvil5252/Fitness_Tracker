@@ -1,0 +1,482 @@
+.workout-plan-page {
+  width: 100%;
+  min-height: 100vh;
+  align-items: flex-start;
+  padding: 2rem 1.5rem 3.5rem;
+
+  .plan-container {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background-color: #0e121b;
+    border: 1px solid #1d2330;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+
+      .logo-box {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background-color: #151924;
+        border: 1px solid #1d2330;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        font-size: 0.85rem;
+        color: #8e92a2;
+      }
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      background-color: #151924;
+      color: #c4c6d0;
+      border: 1px solid #1d2330;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #323c52;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .panel {
+    background-color: #0e121b;
+    border: 1px solid #1d2330;
+    border-radius: 16px;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+
+      h2 {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .count-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background-color: #151924;
+        border: 1px solid #1d2330;
+        color: #adc6ff;
+      }
+    }
+  }
+
+  .saved-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.85rem;
+
+    .saved-plan-card {
+      background-color: #151924;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+
+      &.is-active {
+        border-color: #adc6ff;
+        background-color: #1a2133;
+      }
+
+      .plan-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+
+        h3 {
+          font-size: 0.96rem;
+          font-weight: 700;
+          color: #ffffff;
+        }
+
+        span {
+          font-size: 0.8rem;
+          color: #8e92a2;
+        }
+      }
+
+      .active-tag {
+        align-self: flex-start;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background-color: #adc6ff;
+        color: #0f172a;
+      }
+
+      .select-plan-btn {
+        align-self: flex-start;
+        background-color: #1c2230;
+        color: #dee2f2;
+        border: 1px solid #2b354b;
+        border-radius: 8px;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          border-color: #adc6ff;
+          color: #ffffff;
+        }
+      }
+    }
+  }
+
+  .plan-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #c8ccd6;
+      }
+
+      input,
+      select {
+        background-color: #151924;
+        border: 1px solid #232938;
+        border-radius: 10px;
+        padding: 0.72rem 0.9rem;
+        color: #ffffff;
+        font-size: 0.92rem;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &::placeholder {
+          color: #555c6e;
+        }
+
+        &:focus {
+          border-color: #adc6ff;
+          box-shadow: 0 0 0 2px rgba(173, 198, 255, 0.14);
+        }
+      }
+    }
+
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+
+      .day-pill {
+        background-color: #151924;
+        border: 1px solid #232938;
+        color: #9ba5bd;
+        border-radius: 10px;
+        padding: 0.5rem 0.9rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          border-color: #38435c;
+          color: #ffffff;
+        }
+
+        &.is-enabled {
+          background-color: #1c2436;
+          border-color: #adc6ff;
+          color: #ffffff;
+        }
+      }
+    }
+
+    .days-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .day-card {
+      background-color: #131823;
+      border: 1px solid #22293a;
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      .day-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+
+        h3 {
+          font-size: 1.02rem;
+          font-weight: 700;
+          color: #adc6ff;
+        }
+
+        .remove-day-btn {
+          background: transparent;
+          border: 1px solid rgba(248, 113, 113, 0.3);
+          color: #fca5a5;
+          border-radius: 8px;
+          padding: 0.35rem 0.7rem;
+          font-size: 0.78rem;
+          font-weight: 600;
+          cursor: pointer;
+
+          &:hover {
+            background-color: rgba(248, 113, 113, 0.12);
+          }
+        }
+      }
+    }
+
+    .exercises-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .exercise-box {
+      background-color: #0e121b;
+      border: 1px solid #1d2330;
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+
+      .exercise-row {
+        display: grid;
+        grid-template-columns: 1fr 110px auto;
+        gap: 0.65rem;
+        align-items: end;
+      }
+
+      .remove-ex-btn {
+        background-color: #151924;
+        border: 1px solid #262e40;
+        color: #c4c6d0;
+        border-radius: 10px;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover {
+          border-color: rgba(248, 113, 113, 0.45);
+          color: #fca5a5;
+        }
+      }
+
+      .sets-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+
+        .sets-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          span {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #8e92a2;
+          }
+
+          .add-set-btn {
+            background-color: #151924;
+            border: 1px solid #262e40;
+            color: #adc6ff;
+            border-radius: 8px;
+            padding: 0.3rem 0.65rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+
+            &:hover {
+              border-color: #adc6ff;
+            }
+          }
+        }
+
+        .set-row {
+          display: grid;
+          grid-template-columns: 64px 1fr 1fr auto;
+          gap: 0.55rem;
+          align-items: center;
+
+          .set-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #c4c6d0;
+          }
+
+          input {
+            width: 100%;
+            background-color: #151924;
+            border: 1px solid #232938;
+            border-radius: 8px;
+            padding: 0.5rem 0.65rem;
+            color: #ffffff;
+            font-size: 0.85rem;
+            outline: none;
+
+            &:focus {
+              border-color: #adc6ff;
+            }
+          }
+
+          .remove-set-btn {
+            background: transparent;
+            border: 1px solid #232938;
+            color: #8e92a2;
+            border-radius: 8px;
+            padding: 0.45rem 0.65rem;
+            font-size: 0.78rem;
+            cursor: pointer;
+
+            &:hover:not(:disabled) {
+              border-color: rgba(248, 113, 113, 0.45);
+              color: #fca5a5;
+            }
+
+            &:disabled {
+              opacity: 0.4;
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+    }
+
+    .add-ex-btn {
+      align-self: flex-start;
+      background-color: #151924;
+      border: 1px dashed #323c52;
+      color: #adc6ff;
+      border-radius: 10px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        border-color: #adc6ff;
+        background-color: #1a2133;
+      }
+    }
+
+    .plan-error {
+      background-color: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.88rem;
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+
+      .save-plan-btn {
+        background-color: #adc6ff;
+        color: #0f172a;
+        border: none;
+        border-radius: 10px;
+        padding: 0.8rem 1.6rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover:not(:disabled) {
+          background-color: #c2d6ff;
+          box-shadow: 0 8px 20px -6px rgba(173, 198, 255, 0.35);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .workout-plan-page {
+    padding: 1.25rem 1rem 2.5rem;
+
+    .plan-form {
+      .exercise-box {
+        .exercise-row {
+          grid-template-columns: 1fr;
+        }
+
+        .sets-section .set-row {
+          grid-template-columns: 52px 1fr 1fr auto;
+        }
+      }
+    }
+  }
+}

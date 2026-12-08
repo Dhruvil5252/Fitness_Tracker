@@ -19,22 +19,22 @@ const Register = () => {
 
   if (loading) {
     return (
-      <main>
+      <main className="auth-page">
         <h1>Loading.......</h1>
       </main>
     );
   }
 
   return (
-    <main>
+    <main className="auth-page">
       <div className="login-card">
         {/* Left Sidebar */}
         <div className="login-sidebar">
           <div className="sidebar-top">
-            <div className="logo">
+            <Link to="/" className="logo">
               <img src="/logo.png" width="32px" height="32px" alt="FitTrack" />
               <h2 className="heading-text">FitTrack</h2>
-            </div>
+            </Link>
 
             <div className="sidebar-intro">
               <h2>Start your journey.</h2>
