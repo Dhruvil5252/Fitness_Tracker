@@ -47,7 +47,14 @@ const fullWeekPlanSchema = new mongoose.Schema({
         index: true
     },
     planName: { type: String, trim: true, maxlength: 100, default: "My Workout Plan" },
-    days: { type: [dayPlanSchema], default: [] }
+    days: {
+        type: [dayPlanSchema],
+        default: [],
+        validate: {
+            validator: (days) => Array.isArray(days) && days.length > 0 && days.length <= 7,
+            message: "A workout plan must include between 1 and 7 training days.",
+        },
+    },
 },
     { timestamps: true }
 )
